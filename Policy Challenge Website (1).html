@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intercollegiate Policy Memo Challenge</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background-color: #f9f8f6;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: #0f172a;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav h1 {
+            color: #38bdf8;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: #f1f5f9;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #f1f5f9;
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .hero .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            color: #38bdf8;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #cbd5e1;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: #38bdf8;
+            color: #0f172a;
+        }
+
+        .btn-primary:hover {
+            background-color: #0284c7;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(56, 189, 248, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: #38bdf8;
+            border: 2px solid #38bdf8;
+        }
+
+        .btn-secondary:hover {
+            background-color: #38bdf8;
+            color: #0f172a;
+        }
+
+        /* Key Info Cards */
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: box-shadow 0.3s, transform 0.3s;
+        }
+
+        .card:hover {
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+            transform: translateY(-4px);
+        }
+
+        .card h3 {
+            color: #0f172a;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .card p {
+            color: #475569;
+            font-size: 0.95rem;
+        }
+
+        /* Sections */
+        section {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        section h2 {
+            font-size: 2rem;
+            color: #0f172a;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #38bdf8;
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        section h3 {
+            font-size: 1.4rem;
+            color: #0f172a;
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        section p, section li {
+            color: #475569;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        section ul, section ol {
+            margin-left: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        section li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Rubric Table */
+        .rubric-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .rubric-table th {
+            background-color: #0f172a;
+            color: #f1f5f9;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .rubric-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .rubric-table tr:hover {
+            background-color: #f8fafc;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 2rem;
+            align-items: flex-start;
+        }
+
+        .timeline-date {
+            min-width: 180px;
+            font-weight: 600;
+            color: #38bdf8;
+            font-size: 0.95rem;
+        }
+
+        .timeline-content {
+            flex: 1;
+            background: white;
+            padding: 1.5rem;
+            border-left: 3px solid #38bdf8;
+            border-radius: 4px;
+        }
+
+        .timeline-content h3 {
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0f172a;
+            color: #cbd5e1;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            color: #cbd5e1;
+            margin-bottom: 0.5rem;
+        }
+
+        footer a {
+            color: #38bdf8;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            section {
+                padding: 0 1rem;
+            }
+
+            .info-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Highlight box */
+        .highlight {
+            background-color: #f0f9ff;
+            border-left: 4px solid #38bdf8;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 4px;
+        }
+
+        .highlight strong {
+            color: #0f172a;
+        }
+
+        /* Score box */
+        .score-example {
+            background-color: #f1f5f9;
+            padding: 1.5rem;
+            border-radius: 6px;
+            margin: 1.5rem 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <h1>Policy Memo Challenge</h1>
+            <ul>
+                <li><a href="#rules">Rules</a></li>
+                <li><a href="#submission">Submit</a></li>
+                <li><a href="#judging">Judging</a></li>
+                <li><a href="#timeline">Timeline</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="container">
+            <h2>Intercollegiate Policy Memo Challenge</h2>
+            <p>Analyze systemic federal policy issues. Write for policymakers. Win recognition.</p>
+            <div class="hero-buttons">
+                <a href="#submission" class="btn btn-primary">Submit Your Memo</a>
+                <a href="#rules" class="btn btn-secondary">Learn the Rules</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Key Info Cards -->
+    <div class="info-cards">
+        <div class="card">
+            <h3>📋 Deliverable</h3>
+            <p><strong>1–2 page policy memo</strong> (max 1,200 words) addressing a federal-level systemic issue with clear structural analysis.</p>
+        </div>
+        <div class="card">
+            <h3>🎯 Who Can Enter</h3>
+            <p><strong>College students</strong> (undergraduate or graduate, any major, any U.S. institution). Individual submissions only.</p>
+        </div>
+        <div class="card">
+            <h3>🏆 Timeline</h3>
+            <p><strong>Launch:</strong> Feb 1 | <strong>Deadline:</strong> Feb 21 | <strong>Winners:</strong> Mar 1</p>
+        </div>
+    </div>
+
+    <!-- Rules Section -->
+    <section id="rules">
+        <h2>Rules & Eligibility</h2>
+
+        <h3>Eligibility</h3>
+        <ul>
+            <li>Currently enrolled college student (undergraduate or graduate)</li>
+            <li>Any major, any discipline</li>
+            <li>U.S.-based institutions (international students welcome)</li>
+            <li><strong>Individual submission only</strong> – no teams or collaborations</li>
+        </ul>
+
+        <h3>Deliverable Requirements</h3>
+        <ul>
+            <li><strong>Length:</strong> 1–2 pages, 1,000–1,200 words maximum</li>
+            <li><strong>Format:</strong> PDF or DOCX file</li>
+            <li><strong>Font:</strong> Standard (Times New Roman 12pt or equivalent), single-spaced with 1-inch margins</li>
+            <li><strong>Anonymity:</strong> No name, school, or identifying information in the memo itself (blind judging)</li>
+        </ul>
+
+        <h3>What Your Memo Must Address</h3>
+        <p>Your memo must tackle <strong>one federal-level systemic policy issue</strong> by explaining:</p>
+        <ol>
+            <li><strong>The Structural Basis</strong> – Show institutional frameworks, incentive structures, or regulatory mechanisms that create the problem</li>
+            <li><strong>Why Federal Intervention Is Necessary</strong> – Explain federal shortfalls and why the federal government must act now</li>
+            <li><strong>Your Recommendation</strong> – Propose specific federal action(s)</li>
+            <li><strong>Implementation & Feasibility</strong> – Address challenges and realistic obstacles</li>
+        </ol>
+
+        <h3>Topic Examples (Choose Any Federal-Level Issue)</h3>
+        <ul>
+            <li>Cost of living & inflation</li>
+            <li>Healthcare & health policy</li>
+            <li>Climate & environment</li>
+            <li>Education & student debt</li>
+            <li>Criminal justice & policing</li>
+            <li>Workforce & labor policy</li>
+            <li>Housing & homelessness</li>
+            <li>Immigration & border policy</li>
+            <li>Tax policy & revenue</li>
+            <li>Social Security & retirement</li>
+        </ul>
+
+        <h3>Academic Integrity</h3>
+        <div class="highlight">
+            <strong>Honor Statement:</strong> By submitting, you affirm that:<br>
+            ✓ This memo is your own original work<br>
+            ✓ You have not submitted this work elsewhere<br>
+            ✓ All sources are properly cited<br>
+            ✓ No unauthorized collaborations
+        </div>
+    </section>
+
+    <!-- Submission Section -->
+    <section id="submission">
+        <h2>How to Submit</h2>
+
+        <h3>Submission Deadline</h3>
+        <p><strong>Friday, February 21, 2026, 11:59 PM CST</strong></p>
+        <p>Late submissions cannot be accepted.</p>
+
+        <h3>Submission Steps</h3>
+        <ol>
+            <li>Complete the submission form (link below)</li>
+            <li>Provide your name, email, school, and year</li>
+            <li>Select your policy topic category</li>
+            <li>Upload your memo as a PDF or DOCX file</li>
+            <li>Confirm the honor statement</li>
+            <li>Receive a confirmation email upon successful submission</li>
+        </ol>
+
+        <div style="text-align: center; margin: 2rem 0;">
+            <a href="https://forms.gle/your-google-form-link" class="btn btn-primary" target="_blank">Submit Your Memo</a>
+            <p style="margin-top: 1rem; color: #64748b; font-size: 0.9rem;">
+                <em>Replace the link above with your actual Google Form URL on February 1</em>
+            </p>
+        </div>
+    </section>
+
+    <!-- Judging Section -->
+    <section id="judging">
+        <h2>Evaluation & Prizes</h2>
+
+        <h3>Judging Panel</h3>
+        <p>Memos are evaluated by 2–3 judges with expertise in policy, law, public administration, or related fields. Memos are judged anonymously (blind review).</p>
+
+        <h3>Rubric (Total: 20 points)</h3>
+        <table class="rubric-table">
+            <thead>
+                <tr>
+                    <th>Criterion</th>
+                    <th>What We Look For</th>
+                    <th>Points</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Problem Clarity & Evidence</strong></td>
+                    <td>Is the systemic issue clearly defined? Does it identify root causes (structural) rather than symptoms? Is it supported by credible evidence?</td>
+                    <td>0–5</td>
+                </tr>
+                <tr>
+                    <td><strong>Federal Necessity & Analysis</strong></td>
+                    <td>Does it articulate why federal intervention is essential? Does it explain current federal shortcomings? Is urgency established?</td>
+                    <td>0–5</td>
+                </tr>
+                <tr>
+                    <td><strong>Feasibility & Implementation</strong></td>
+                    <td>Is the recommended action realistic and actionable? Are implementation challenges honestly addressed? Are obstacles acknowledged?</td>
+                    <td>0–5</td>
+                </tr>
+                <tr>
+                    <td><strong>Clarity & Writing Quality</strong></td>
+                    <td>Is the memo well-organized and easy to follow? Is language professional? Is it concise and compelling for a busy decision-maker?</td>
+                    <td>0–5</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Scoring Scale</h3>
+        <div class="score-example">
+            5 points = Excellent (criterion fully & persuasively addressed)<br>
+            3–4 points = Good (criterion addressed with minor gaps)<br>
+            1–2 points = Fair (criterion partially addressed)<br>
+            0 points = Missing or inadequate
+        </div>
+
+        <h3>Winner Selection</h3>
+        <ol>
+            <li>Two independent judges score each memo using the rubric</li>
+            <li>Average scores determine ranking</li>
+            <li>Ties broken by reread and consensus discussion</li>
+            <li>Winners announced March 1</li>
+        </ol>
+
+        <h3>Prizes</h3>
+        <ul>
+            <li><strong>1st Place:</strong> Recognition + certificate + featured publication</li>
+            <li><strong>2nd Place:</strong> Recognition + certificate + featured publication</li>
+            <li><strong>3rd Place:</strong> Recognition + certificate + featured publication</li>
+            <li><strong>1–3 Honorable Mentions:</strong> Public recognition</li>
+        </ul>
+
+        <p><em>Cash awards and additional prize details will be finalized by January 31.</em></p>
+    </section>
+
+    <!-- Timeline Section -->
+    <section id="timeline">
+        <h2>Timeline</h2>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-date">February 1, 2026</div>
+                <div class="timeline-content">
+                    <h3>Competition Launch</h3>
+                    <p>Submission form opens. Rules finalized. Outreach begins.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">February 7–14, 2026</div>
+                <div class="timeline-content">
+                    <h3>Optional Memo Workshop</h3>
+                    <p>Free 45-minute Zoom session covering memo structure, the rubric, and Q&A. (Date/time TBD.)</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">February 21, 2026</div>
+                <div class="timeline-content">
+                    <h3>Submission Deadline</h3>
+                    <p><strong>11:59 PM CST.</strong> All memos must be received by this time. No late submissions.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">February 22–28, 2026</div>
+                <div class="timeline-content">
+                    <h3>Judging Period</h3>
+                    <p>Judges anonymously score all memos using the rubric. Deliberation and ranking.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">March 1, 2026</div>
+                <div class="timeline-content">
+                    <h3>Winners Announced</h3>
+                    <p>1st, 2nd, 3rd place and honorable mentions notified via email. Public announcement on this site.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p><strong>Intercollegiate Policy Memo Challenge</strong></p>
+        <p>For questions or support, email <a href="mailto:your.email@example.com">your.email@example.com</a></p>
+        <p>Follow us: <a href="https://instagram.com/yourhandle" target="_blank">Instagram</a> | <a href="https://linkedin.com/in/yourprofile" target="_blank">LinkedIn</a></p>
+        <p style="margin-top: 1.5rem; font-size: 0.85rem;">© 2026 Intercollegiate Policy Memo Challenge. All rights reserved.</p>
+    </footer>
+</body>
+</html>
